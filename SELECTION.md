@@ -1,6 +1,5 @@
 # Paper selection: Justine Sherry (CMU)
 
-Checked 2026-12-01. Quick depth (Harsh, 1 Dec): at most 2 candidates, take the first that passes the feasibility gate. No pre-screen file exists at `tracker/eligibility/justine-sherry-cmu.json`, so nothing was inherited. The first candidate passed, so the second slot was not used.
 
 Source of the shortlist: the "Research Highlights" list on https://www.justinesherry.com/ names four papers: Delayed Hits (SIGCOMM 2020), Ensō (OSDI 2023), BBR (Un)Fairness (IMC 2019), Pigasus (OSDI 2020). Ensō and Pigasus need NIC or FPGA hardware, and the BBR study measures live congestion control, so all three fall under the card's exclusions (no hardware builds, no live network measurement, no wall-clock throughput claims). Delayed Hits is a trace-driven simulation study and was checked first.
 

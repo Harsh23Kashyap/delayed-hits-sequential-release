@@ -1,0 +1,15 @@
+{
+ "label": "protocol",
+ "sealed_at": "2026-12-01T15:16:46+0530",
+ "files": {
+  "PROTOCOL.md": "7d49bc383bc160a7db4534bb311a1c7face7021d5f03672c464d55b554f31b08",
+  "environment/pyproject.toml": "f6ebcde9b2ea1d48fd71c08b23010a1571cad7c3498df603939588cff883fe45",
+  "environment/uv.lock": "5d64c8e6bdb6c21f08fa8faa965a34bcf32e1267b2c7fbf2d92d9942cc7a85a0",
+  "scripts/common.py": "bf29aee7bfb8a24a394d734bc1deb439a8978ddfb0da5f5ee2c62bb922c96291",
+  "scripts/run_baseline.py": "d0eafe249670b4c7fcba41630cb4377366c71af67f68accbf4d199290becc005",
+  "scripts/run_evaluation.py": "3513aaf71a8f0cf4731499fa1ad4da8a84b64d9bbc82c31cc3eb734c58c34c9c",
+  "src/dhsim.py": "39a538994d06b4d257e96ebe879cfd171a510eb87c400ec8d0d6c3f0297f40b7",
+  "tests/test_dhsim.py": "53df0c8313d9bf004360bf896dac2f32ccae192ef62781f4beb4ce6f10f12279",
+  "tests/test_runners.py": "2a24c934f2892ebf4e97136f28f5abb4e96059e1cf90148d80a6ab1c14f68c52"
+ }
+}

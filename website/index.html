@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Delayed hits under sequential release: an independent study</title>
+  <meta name="description" content="A reproduction of Caching with Delayed Hits on the authors' example trace, and a test of what happens to LRU-MAD's gain when queued requests are served one per timestep.">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="kicker">Independent study of <cite>Caching with Delayed Hits</cite> (Atre, Sherry, Wang, Berger, SIGCOMM 2020)</p>
+  </header>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" class="sheet" hidden>
+      <p>The saved results (data.json) could not be loaded, so no numbers are shown. Check the connection and try again.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app">
+      <section class="first" aria-labelledby="question">
+        <div class="first-text">
+          <h1 id="question">When a cache miss takes Z timesteps to fetch, how much do the requests that wait on it matter for eviction?</h1>
+          <p class="lede"><span class="tag">The paper</span> Requests that arrive while their object is still being fetched also wait. The paper calls them delayed hits and shows that LRU-MAD, which ranks objects by the miss latency they cause, cuts latency against plain LRU by 10% to 35% on its own traces. It serves every queued request together when the fetch completes.</p>
+          <p class="lede"><span class="tag">Our finding</span> On the held-out half of the authors' example trace (2,500 requests to 931 objects) at Z = 20, serving queued requests one per timestep instead raised LRU-MAD's relative improvement over LRU by <strong class="fig">0.0029</strong> (95% CI 0.0007 to 0.0055). The effect is small: about one sixteenth of the planned minimum detectable effect of 0.046.</p>
+          <p class="control"><span class="tag">Control</span> Same slice, same Z: LRU-MAD improved on LRU by <span class="fig">0.0224</span> under batch release and by <span class="fig">0.0253</span> under sequential release.</p>
+          <p><a class="action" href="#bench">Open the latency bench</a></p>
+        </div>
+        <figure class="trace-sheet" aria-labelledby="trace-cap">
+          <div class="scroll-region" role="region" aria-label="Release trace" tabindex="0">
+          <svg id="trace" viewBox="0 0 480 268" role="img" aria-labelledby="trace-title trace-desc">
+            <title id="trace-title">Release trace for one miss</title>
+            <desc id="trace-desc">A fetch line goes high at a miss and stays high for Z timesteps. Three requests for the same object arrive while it is high and queue. Under batch release all three are served at the falling edge. Under sequential release they are served one per timestep after it, as a staircase.</desc>
+            <g class="axis"><line x1="24" y1="248" x2="460" y2="248"/><text x="460" y="264" text-anchor="end">time, in timesteps</text></g>
+            <g class="lane-label"><text x="24" y="28">fetch</text><text x="24" y="132">batch</text><text x="24" y="204">sequential</text></g>
+            <g data-step="1"><path class="signal" d="M24 84 H84 V44 H300 V84 H460"/><text class="note" x="84" y="104" text-anchor="end">miss</text><text class="note" x="192" y="36" text-anchor="middle">fetch in flight, Z timesteps</text></g>
+            <g data-step="2" class="queued"><line x1="140" y1="52" x2="140" y2="76"/></g>
+            <g data-step="3" class="queued"><line x1="196" y1="52" x2="196" y2="76"/><line x1="252" y1="52" x2="252" y2="76"/><text class="note" x="140" y="104">delayed hits queue</text></g>
+            <g data-step="4"><line class="edge" x1="300" y1="40" x2="300" y2="236"/><text class="note" x="306" y="104">fetch completes</text></g>
+            <g data-step="5" class="batch"><path d="M84 140 H300 V116"/><line x1="296" y1="124" x2="304" y2="124"/><line x1="296" y1="132" x2="304" y2="132"/><text class="note" x="312" y="130">all served at once</text></g>
+            <g data-step="6" class="stair"><path d="M84 214 H300 V194 H332 V178 H364 V162"/><text class="note-ink" x="336" y="216">one per timestep</text></g>
+          </svg>
+          </div>
+          <div class="trace-controls">
+            <button id="play" type="button">Play release</button>
+            <button id="pause" type="button">Pause</button>
+            <button id="reset" type="button">Reset</button>
+            <p id="playstate" aria-live="polite">Showing the full trace</p>
+          </div>
+          <figcaption id="trace-cap">Schematic, not to scale. The brass staircase is the extra waiting our extension adds. Saved case below it is the primary result.</figcaption>
+          <dl class="pair-list saved">
+            <dt>Saved case</dt><dd>Z = 20, held-out half, 931 objects</dd>
+            <dt>Discordant objects</dt><dd>25 of 931 (floor 20)</dd>
+            <dt>Added queueing latency</dt><dd>1,613 timesteps for LRU-MAD, 1,766 for LRU</dd>
+          </dl>
+        </figure>
+      </section>
+
+      <div class="halves stack-grid">
+        <section class="half" aria-labelledby="paper-half">
+          <h2 id="paper-half">The paper, under batch release</h2>
+          <h3>What it set out to do</h3>
+          <p>Classic caching counts hits and misses as if a miss finished at once. In networks and storage a miss can take a long time, and every request for that object in the meantime waits too. The paper asks which eviction policy minimises total latency once those waits are counted.</p>
+          <h3>Method in plain terms</h3>
+          <p>It adds the waiting of delayed hits to each object's cost and builds MAD, a wrapper that ranks objects by aggregate miss latency. LRU-MAD is LRU with that ranking. The authors' C++ simulator replays request traces at several fetch latencies Z. Every queued request is served the moment the fetch completes; Section 6 names serving them one after another as an open case.</p>
+          <h3>Our reproduction on the first half of the trace, batch release</h3>
+          <p>We rebuilt the request path in Python. On the development slice, LRU-MAD beat LRU at 3 of 3 Z values, with gains of 3% to 5% against the paper's 10% to 35% on its own, much larger traces. Direction matched; magnitude was not part of the tolerance.</p>
+          <h3>Section 2.4 toy example, batch release</h3>
+          <p>The winning policy matched at 4 of 4 Z values, but 0 of 12 cell values matched the printed table. The paper does not state its averaging rule, and we did not tune ours after the run.</p>
+          <h3>Not yet checked</h3>
+          <p>The check of our simulator against the authors' compiled C++ simulator has not been run.</p>
+        </section>
+        <section class="half" aria-labelledby="our-half">
+          <h2 id="our-half">Our extension, sequential release on the held-out half</h2>
+          <h3>What we changed</h3>
+          <p>One rule: when a fetch completes, queued delayed hits are served one per timestep instead of all at once. The prediction, sealed before the run, was that LRU-MAD's gain over LRU grows, because the queues sit on bursty objects that MAD prefers to keep.</p>
+          <h3>Result at Z = 20 (primary)</h3>
+          <p>On 2,500 requests to 931 objects, the improvement rose by 0.0029 (95% CI 0.0007 to 0.0055), from 0.0224 under batch release to 0.0253 under sequential release. Sequential release added 1,613 timesteps of queueing latency for LRU-MAD and 1,766 for LRU. 25 of 931 objects were discordant, above the floor of 20.</p>
+          <p class="limit">Limit: the effect is about one sixteenth of the planned minimum detectable effect of 0.046. It clears the sealed rule on this one slice and does not show a gain that matters in practice.</p>
+          <h3>Result at Z = 5 and Z = 100 (secondary)</h3>
+          <p>At Z = 5 the result was a tie (delta 0.0018, CI -0.0006 to 0.0040, 26 discordant objects). At Z = 100 it was inconclusive (delta 0.0005, CI -0.0002 to 0.0019), with 17 discordant objects against a floor of 20.</p>
+          <h3>Checks on the result</h3>
+          <p>A separate validator passed 44 of 44 checks and rejected 6 of 6 planted corruptions. A clean rerun from copied sealed files matched 52 of 52 fields exactly.</p>
+        </section>
+      </div>
+
+      <section id="bench" class="bench" aria-labelledby="bench-title" tabindex="-1">
+        <h2 id="bench-title">Latency bench: the held-out half at each Z, sequential against batch release</h2>
+        <p class="bench-note">Pick a fetch latency, read its evidence, compare it with another and save the pair. Values come from the sealed evaluation run.</p>
+        <div class="bench-grid">
+          <fieldset class="z-list">
+            <legend>Fetch latency Z</legend>
+            <div id="z-options"></div>
+          </fieldset>
+          <div class="evidence-sheet">
+            <h3 id="evidence-title">Evidence</h3>
+            <dl id="evidence" class="pair-list" aria-labelledby="evidence-title"></dl>
+          </div>
+          <div class="compare-sheet">
+            <label for="compare">Compare with</label>
+            <select id="compare"></select>
+            <div id="compare-out" aria-live="polite"></div>
+            <button id="export" type="button" class="primary">Save comparison as JSON</button>
+            <p id="export-status" role="status"></p>
+          </div>
+        </div>
+        <figure class="chart-sheet" aria-labelledby="chart-cap">
+          <div class="scroll-region" role="region" aria-label="Delta chart" tabindex="0">
+            <svg id="chart" viewBox="0 0 560 196" role="img" aria-labelledby="chart-title chart-desc"><title id="chart-title">Delta at each Z</title><desc id="chart-desc">Loading</desc></svg>
+          </div>
+          <figcaption id="chart-cap">Delta is LRU-MAD's improvement over LRU under sequential release minus the same under batch release, with its 95% object-bootstrap interval, on the held-out half. The chosen Z is in brass.</figcaption>
+        </figure>
+      </section>
+
+      <section class="closing" aria-label="Methods, evidence and sources">
+        <details>
+          <summary>Methods and limits</summary>
+          <p>Simulator: our Python reimplementation of the authors' request path, one fully associative cache. Development slice: the first half of the authors' example trace. Evaluation slice: the held-out half, 2,500 requests to 931 objects. The protocol, code and lockfile were sealed before the evaluation ran once.</p>
+          <ul>
+            <li>One public trace, the one shipped with the artifact. The paper's CDN, CAIDA and storage traces are not public and were not used.</li>
+            <li>Z values of 5, 20 and 100 timesteps, far below the paper's. No set associativity.</li>
+            <li>The object bootstrap ignores interaction between objects through the shared cache.</li>
+            <li>This tests a release rule the paper names as open. It does not contradict any result in the paper, which all use batch release.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Evidence by claim</summary>
+          <ul id="claim-list" class="claim-list"></ul>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <ul>
+            <li><a href="https://justinesherry.com/papers/atre-sigcomm20.pdf">Paper PDF</a>: Caching with Delayed Hits, SIGCOMM 2020, ACM copyright held by the authors.</li>
+            <li>Artifact and example trace: <a href="https://github.com/cmu-snap/Delayed-Hits">cmu-snap/Delayed-Hits</a>, The Clear BSD License. Our simulator is a reimplementation and copies no code from it.</li>
+            <li>Design review method: Unslop by Damir Sokolovsky, CC BY 4.0.</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of Caching with Delayed Hits; not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

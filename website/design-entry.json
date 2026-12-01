@@ -1,0 +1,9 @@
+{
+ "slug": "study-035",
+ "institution": "Carnegie Mellon University",
+ "area": "computer networking: caching with delayed hits",
+ "accent": "#998b0f",
+ "type_pairing": "Futura headings and labels / Iowan Old Style text / SF Mono timesteps and figures",
+ "archetype": "timing-diagram sheet: question, paper result and our finding beside one fetch window drawn as a logic-analyser trace, then the paper half beside our half under setting-named headings, then a latency bench with Z list, evidence sheet, compare picker and export, one delta-with-interval chart, then closed disclosures",
+ "signature": "release trace: one miss's fetch window of Z timesteps as a raised signal line, queued delayed hits as ticks under it, released either at one edge (batch) or as a staircase one per timestep (sequential), the staircase alone in brass"
+}

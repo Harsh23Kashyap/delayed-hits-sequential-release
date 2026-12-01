@@ -1,0 +1,87 @@
+{
+ "label": "actual local execution (sealed evaluation)",
+ "eval_slice": [
+  2500,
+  5000
+ ],
+ "cache_entries": 6,
+ "primary_z": 20,
+ "results": {
+  "20": {
+   "z": 20,
+   "objects": 931,
+   "discordant_objects_batch": 25,
+   "ri_batch": 0.02242960492698276,
+   "ri_sequential": 0.025340830316567864,
+   "delta": 0.0029112253895851037,
+   "delta_bootstrap_se": 0.0011979366243337177,
+   "delta_ci95": [
+    0.0007456293368602873,
+    0.005452946504905576
+   ],
+   "added_queueing_latency": {
+    "lru": 1766,
+    "lru_mad": 1613
+   },
+   "mechanism_check_pass": true,
+   "mean_latency": {
+    "batch/lru": 14.8732,
+    "batch/lru_mad": 14.5396,
+    "sequential/lru": 15.5796,
+    "sequential/lru_mad": 15.1848
+   },
+   "verdict": "supports hypothesis (sequential gain larger)"
+  },
+  "5": {
+   "z": 5,
+   "objects": 931,
+   "discordant_objects_batch": 26,
+   "ri_batch": 0.017966223499820355,
+   "ri_sequential": 0.019724090753619916,
+   "delta": 0.001757867253799561,
+   "delta_bootstrap_se": 0.001174462363522291,
+   "delta_ci95": [
+    -0.0005502439211900745,
+    0.003999016811070177
+   ],
+   "added_queueing_latency": {
+    "lru": 422,
+    "lru_mad": 399
+   },
+   "mechanism_check_pass": true,
+   "mean_latency": {
+    "batch/lru": 3.3396,
+    "batch/lru_mad": 3.2796,
+    "sequential/lru": 3.5084,
+    "sequential/lru_mad": 3.4392
+   },
+   "verdict": "tie (CI inside equivalence margin)"
+  },
+  "100": {
+   "z": 100,
+   "objects": 931,
+   "discordant_objects_batch": 17,
+   "ri_batch": 0.014337720526463205,
+   "ri_sequential": 0.01485534149974721,
+   "delta": 0.0005176209732840054,
+   "delta_bootstrap_se": 0.0005870801226474875,
+   "delta_ci95": [
+    -0.00017908463060700708,
+    0.001879647770059778
+   ],
+   "added_queueing_latency": {
+    "lru": 5257,
+    "lru_mad": 5068
+   },
+   "mechanism_check_pass": true,
+   "mean_latency": {
+    "batch/lru": 85.704,
+    "batch/lru_mad": 84.4752,
+    "sequential/lru": 87.8068,
+    "sequential/lru_mad": 86.5024
+   },
+   "verdict": "inconclusive (discordant objects below floor)"
+  }
+ },
+ "seconds": 3.92
+}

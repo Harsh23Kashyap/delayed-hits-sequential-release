@@ -1,0 +1,17 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["study-035-bench"],
+  "steps": [
+    {"name": "choose Z 100", "actions": [{"click": "[data-z='100']"}], "expect": [{"text": ["#evidence", "Inconclusive"]}, {"text": ["#evidence-title", "Z = 100"]}]},
+    {"name": "compare with Z 5", "actions": [{"select": ["#compare", "5"]}], "expect": [{"text": ["#compare-out", "Tie"]}]},
+    {"name": "back to Z 20", "actions": [{"click": "[data-z='20']"}], "expect": [{"text": ["#evidence", "0.0029"]}, {"text": ["#evidence", "1,613"]}]},
+    {"name": "open methods", "actions": [{"click": "details summary"}], "expect": [{"visible": "details[open] ul"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}, {"text": ["#playstate", "reduced motion"]}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "Paused"]}]},
+  "export": {"before": [{"click": "[data-z='20']"}], "trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "colorSchemes": ["dark"],
+  "minTabStops": 8
+}

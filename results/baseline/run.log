@@ -1,0 +1,81 @@
+{
+ "label": "actual local execution (development slice, pre-seal)",
+ "trace_sha256": "1e4c512925a1eec51fba18d0bca09e96a6cbcdf8d069a39475233983171cd400",
+ "dev_slice": [
+  0,
+  2500
+ ],
+ "requests": 2500,
+ "cscale": 5,
+ "cache_entries": 5,
+ "max_concurrent": 108,
+ "toy_section_2_4": {
+  "A": {
+   "1": 0.5,
+   "5": 1.9,
+   "17": 4.3,
+   "22": 5.9
+  },
+  "B": {
+   "1": 0.5,
+   "5": 1.5,
+   "17": 7.5,
+   "22": 5.378
+  },
+  "lru": {
+   "1": 0.2,
+   "5": 2.2,
+   "17": 5.9,
+   "22": 6.515
+  }
+ },
+ "dev": {
+  "5": {
+   "mean_latency_lru": 3.4232,
+   "mean_latency_lru_mad": 3.3116,
+   "miss_count_lru": 1543,
+   "miss_count_lru_mad": 1499,
+   "relative_improvement": 0.032601075017527514,
+   "bootstrap_se": 0.006949433334715331,
+   "bootstrap_ci95": [
+    0.01911561492399816,
+    0.046674182638105965
+   ],
+   "objects": 903,
+   "objects_mad_better": 32,
+   "objects_lru_better": 3
+  },
+  "20": {
+   "mean_latency_lru": 15.23,
+   "mean_latency_lru_mad": 14.4524,
+   "miss_count_lru": 1447,
+   "miss_count_lru_mad": 1404,
+   "relative_improvement": 0.051057124097176665,
+   "bootstrap_se": 0.011484743083110557,
+   "bootstrap_ci95": [
+    0.030089046963836075,
+    0.07424419359024259
+   ],
+   "objects": 903,
+   "objects_mad_better": 28,
+   "objects_lru_better": 9
+  },
+  "100": {
+   "mean_latency_lru": 84.528,
+   "mean_latency_lru_mad": 80.3392,
+   "miss_count_lru": 1286,
+   "miss_count_lru_mad": 1267,
+   "relative_improvement": 0.049555176982774896,
+   "bootstrap_se": 0.014215163840718104,
+   "bootstrap_ci95": [
+    0.024277648106074357,
+    0.07828384861531035
+   ],
+   "objects": 903,
+   "objects_mad_better": 20,
+   "objects_lru_better": 3
+  }
+ },
+ "n_boot": 2000,
+ "seconds": 2.67
+}

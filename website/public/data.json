@@ -1,0 +1,179 @@
+{
+ "schema": 1,
+ "package_version": "1.0.0",
+ "claims": [
+  {
+   "id": "C1",
+   "text": "On the held-out half of the repo's example trace (2,500 requests to 931 objects), serving queued delayed hits one per timestep raised LRU-MAD's relative latency improvement over LRU by 0.0029 at Z = 20 (95% CI 0.0007 to 0.0055).",
+   "display_values": [
+    "2,500",
+    "931",
+    "0.0029",
+    "20",
+    "95",
+    "0.0007",
+    "0.0055"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "LRU-MAD improved on LRU by 0.0224 under batch release and by 0.0253 under sequential release.",
+   "display_values": [
+    "0.0224",
+    "0.0253"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Sequential release added 1,613 timesteps of queueing latency for LRU-MAD and 1,766 for LRU.",
+   "display_values": [
+    "1,613",
+    "1,766"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "25 of 931 objects were discordant, above the floor of 20.",
+   "display_values": [
+    "25",
+    "931",
+    "20"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "The effect is about one sixteenth of the planned minimum detectable effect of 0.046, so it is small.",
+   "display_values": [
+    "0.046"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "At Z = 5 the result was a tie (delta 0.0018, CI -0.0006 to 0.0040, 26 discordant objects); at Z = 100 it was inconclusive (delta 0.0005, CI -0.0002 to 0.0019), with 17 discordant objects against a floor of 20.",
+   "display_values": [
+    "5",
+    "0.0018",
+    "-0.0006",
+    "0.0040",
+    "26",
+    "100",
+    "0.0005",
+    "-0.0002",
+    "0.0019",
+    "17",
+    "20"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "A separate validator passed 44 of 44 checks and rejected 6 of 6 planted corruptions.",
+   "display_values": [
+    "44",
+    "6"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "A clean rerun from copied sealed files matched 52 of 52 fields exactly.",
+   "display_values": [
+    "52"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "On the development slice, LRU-MAD beat LRU at 3 of 3 Z values, with gains of 3% to 5% against the paper's 10% to 35% on its own traces.",
+   "display_values": [
+    "3",
+    "3%",
+    "5%",
+    "10%",
+    "35%"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "In the Section 2.4 toy example the winning policy matched at 4 of 4 Z values, but 0 of 12 cell values matched the printed table.",
+   "display_values": [
+    "2.4",
+    "4",
+    "0",
+    "12"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "The check against the authors' compiled C++ simulator has not been run.",
+   "display_values": []
+  }
+ ],
+ "cases": [
+  {
+   "z": 5,
+   "objects": 931,
+   "delta": 0.001757867253799561,
+   "delta_ci95": [
+    -0.0005502439211900745,
+    0.003999016811070177
+   ],
+   "discordant_objects_batch": 26,
+   "ri_batch": 0.017966223499820355,
+   "ri_sequential": 0.019724090753619916,
+   "added_queueing_latency": {
+    "lru": 422,
+    "lru_mad": 399
+   },
+   "verdict": "tie (CI inside equivalence margin)",
+   "claim_ids": [
+    "C6"
+   ],
+   "primary": false
+  },
+  {
+   "z": 20,
+   "objects": 931,
+   "delta": 0.0029112253895851037,
+   "delta_ci95": [
+    0.0007456293368602873,
+    0.005452946504905576
+   ],
+   "discordant_objects_batch": 25,
+   "ri_batch": 0.02242960492698276,
+   "ri_sequential": 0.025340830316567864,
+   "added_queueing_latency": {
+    "lru": 1766,
+    "lru_mad": 1613
+   },
+   "verdict": "supports hypothesis (sequential gain larger)",
+   "claim_ids": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5"
+   ],
+   "primary": true
+  },
+  {
+   "z": 100,
+   "objects": 931,
+   "delta": 0.0005176209732840054,
+   "delta_ci95": [
+    -0.00017908463060700708,
+    0.001879647770059778
+   ],
+   "discordant_objects_batch": 17,
+   "ri_batch": 0.014337720526463205,
+   "ri_sequential": 0.01485534149974721,
+   "added_queueing_latency": {
+    "lru": 5257,
+    "lru_mad": 5068
+   },
+   "verdict": "inconclusive (discordant objects below floor)",
+   "claim_ids": [
+    "C6"
+   ],
+   "primary": false
+  }
+ ],
+ "data_sha256": "367e9fadaceb4610aa4da2165c5664d4f91f717c3f6df9abebc63abf00f7556b"
+}

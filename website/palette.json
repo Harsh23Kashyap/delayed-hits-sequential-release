@@ -1,0 +1,148 @@
+{
+ "pairs": [
+  {
+   "name": "light tx on bg",
+   "fg": "#1c1b16",
+   "bg": "#f5f4ee",
+   "kind": "text"
+  },
+  {
+   "name": "light sec on bg",
+   "fg": "#45433b",
+   "bg": "#f5f4ee",
+   "kind": "text"
+  },
+  {
+   "name": "light mu on bg",
+   "fg": "#5e5b52",
+   "bg": "#f5f4ee",
+   "kind": "text"
+  },
+  {
+   "name": "light ink on bg",
+   "fg": "#5f560a",
+   "bg": "#f5f4ee",
+   "kind": "text"
+  },
+  {
+   "name": "light br on bg",
+   "fg": "#998b0f",
+   "bg": "#f5f4ee",
+   "kind": "ui"
+  },
+  {
+   "name": "light hl on bg",
+   "fg": "#8a8678",
+   "bg": "#f5f4ee",
+   "kind": "ui"
+  },
+  {
+   "name": "light tx on sf",
+   "fg": "#1c1b16",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light sec on sf",
+   "fg": "#45433b",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light mu on sf",
+   "fg": "#5e5b52",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light ink on sf",
+   "fg": "#5f560a",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light br on sf",
+   "fg": "#998b0f",
+   "bg": "#ffffff",
+   "kind": "ui"
+  },
+  {
+   "name": "light hl on sf",
+   "fg": "#8a8678",
+   "bg": "#ffffff",
+   "kind": "ui"
+  },
+  {
+   "name": "dark tx on bg",
+   "fg": "#eceae1",
+   "bg": "#14130f",
+   "kind": "text"
+  },
+  {
+   "name": "dark sec on bg",
+   "fg": "#c4c1b6",
+   "bg": "#14130f",
+   "kind": "text"
+  },
+  {
+   "name": "dark mu on bg",
+   "fg": "#a3a095",
+   "bg": "#14130f",
+   "kind": "text"
+  },
+  {
+   "name": "dark ink on bg",
+   "fg": "#cdbb34",
+   "bg": "#14130f",
+   "kind": "text"
+  },
+  {
+   "name": "dark br on bg",
+   "fg": "#cdbb34",
+   "bg": "#14130f",
+   "kind": "ui"
+  },
+  {
+   "name": "dark hl on bg",
+   "fg": "#6f6c61",
+   "bg": "#14130f",
+   "kind": "ui"
+  },
+  {
+   "name": "dark tx on sf",
+   "fg": "#eceae1",
+   "bg": "#1e1d18",
+   "kind": "text"
+  },
+  {
+   "name": "dark sec on sf",
+   "fg": "#c4c1b6",
+   "bg": "#1e1d18",
+   "kind": "text"
+  },
+  {
+   "name": "dark mu on sf",
+   "fg": "#a3a095",
+   "bg": "#1e1d18",
+   "kind": "text"
+  },
+  {
+   "name": "dark ink on sf",
+   "fg": "#cdbb34",
+   "bg": "#1e1d18",
+   "kind": "text"
+  },
+  {
+   "name": "dark br on sf",
+   "fg": "#cdbb34",
+   "bg": "#1e1d18",
+   "kind": "ui"
+  },
+  {
+   "name": "dark hl on sf",
+   "fg": "#6f6c61",
+   "bg": "#1e1d18",
+   "kind": "ui"
+  }
+ ]
+}

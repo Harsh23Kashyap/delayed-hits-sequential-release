@@ -1,0 +1,197 @@
+{
+  "claims": [
+    {
+      "id": "C1",
+      "text": "On the held-out half of the repo's example trace (2,500 requests to 931 objects), serving queued delayed hits one per timestep raised LRU-MAD's relative latency improvement over LRU by 0.0029 at Z = 20 (95% CI 0.0007 to 0.0055).",
+      "label": "actual local execution",
+      "evidence": [
+        "results/eval/evaluation.json#/results/20/delta",
+        "results/eval/evaluation.json#/results/20/delta_ci95",
+        "results/eval/evaluation.json#/results/20/objects",
+        "PROTOCOL.md"
+      ],
+      "display_values": [
+        "2,500",
+        "931",
+        "0.0029",
+        "20",
+        "95",
+        "0.0007",
+        "0.0055"
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "LRU-MAD improved on LRU by 0.0224 under batch release and by 0.0253 under sequential release.",
+      "label": "actual local execution",
+      "evidence": [
+        "results/eval/evaluation.json#/results/20/ri_batch",
+        "results/eval/evaluation.json#/results/20/ri_sequential"
+      ],
+      "display_values": [
+        "0.0224",
+        "0.0253"
+      ]
+    },
+    {
+      "id": "C3",
+      "text": "Sequential release added 1,613 timesteps of queueing latency for LRU-MAD and 1,766 for LRU.",
+      "label": "actual local execution",
+      "evidence": [
+        "results/eval/evaluation.json#/results/20/added_queueing_latency"
+      ],
+      "display_values": [
+        "1,613",
+        "1,766"
+      ]
+    },
+    {
+      "id": "C4",
+      "text": "25 of 931 objects were discordant, above the floor of 20.",
+      "label": "actual local execution",
+      "evidence": [
+        "results/eval/evaluation.json#/results/20/discordant_objects_batch",
+        "PROTOCOL.md"
+      ],
+      "display_values": [
+        "25",
+        "931",
+        "20"
+      ]
+    },
+    {
+      "id": "C5",
+      "text": "The effect is about one sixteenth of the planned minimum detectable effect of 0.046, so it is small.",
+      "label": "actual local execution",
+      "evidence": [
+        "results/eval/evaluation.json#/results/20/delta",
+        "PROTOCOL.md"
+      ],
+      "display_values": [
+        "0.046"
+      ]
+    },
+    {
+      "id": "C6",
+      "text": "At Z = 5 the result was a tie (delta 0.0018, CI -0.0006 to 0.0040, 26 discordant objects); at Z = 100 it was inconclusive (delta 0.0005, CI -0.0002 to 0.0019), with 17 discordant objects against a floor of 20.",
+      "label": "actual local execution",
+      "evidence": [
+        "results/eval/evaluation.json#/results/5/delta",
+        "results/eval/evaluation.json#/results/5/delta_ci95",
+        "results/eval/evaluation.json#/results/5/discordant_objects_batch",
+        "results/eval/evaluation.json#/results/100/delta",
+        "results/eval/evaluation.json#/results/100/delta_ci95",
+        "results/eval/evaluation.json#/results/100/discordant_objects_batch"
+      ],
+      "display_values": [
+        "5",
+        "0.0018",
+        "-0.0006",
+        "0.0040",
+        "26",
+        "100",
+        "0.0005",
+        "-0.0002",
+        "0.0019",
+        "17",
+        "20"
+      ]
+    },
+    {
+      "id": "C7",
+      "text": "A separate validator passed 44 of 44 checks and rejected 6 of 6 planted corruptions.",
+      "label": "separately implemented local validation",
+      "evidence": [
+        "results/eval-validation.json#/passed"
+      ],
+      "display_values": [
+        "44",
+        "6"
+      ]
+    },
+    {
+      "id": "C8",
+      "text": "A clean rerun from copied sealed files matched 52 of 52 fields exactly.",
+      "label": "clean rerun",
+      "evidence": [
+        "results/rerun.json#/matched"
+      ],
+      "display_values": [
+        "52"
+      ]
+    },
+    {
+      "id": "C9",
+      "text": "On the development slice, LRU-MAD beat LRU at 3 of 3 Z values, with gains of 3% to 5% against the paper's 10% to 35% on its own traces.",
+      "label": "actual local execution",
+      "evidence": [
+        "results/baseline/baseline.json#/dev",
+        "BASELINE_FIDELITY.md"
+      ],
+      "display_values": [
+        "3",
+        "3%",
+        "5%",
+        "10%",
+        "35%"
+      ]
+    },
+    {
+      "id": "C10",
+      "text": "In the Section 2.4 toy example the winning policy matched at 4 of 4 Z values, but 0 of 12 cell values matched the printed table.",
+      "label": "actual local execution",
+      "evidence": [
+        "results/baseline/baseline.json#/toy_section_2_4",
+        "BASELINE_FIDELITY.md"
+      ],
+      "display_values": [
+        "2.4",
+        "4",
+        "0",
+        "12"
+      ]
+    },
+    {
+      "id": "C11",
+      "text": "The check against the authors' compiled C++ simulator has not been run.",
+      "label": "unrun",
+      "evidence": [
+        "PROTOCOL.md"
+      ],
+      "display_values": []
+    },
+    {
+      "id": "C12",
+      "text": "On 2,500 held-out requests from the artifact's example trace (931 objects, 6 cache entries) at Z = 20, sequential release raised LRU-MAD's relative improvement from 0.0224 to 0.0253, a delta of 0.0029 (95% CI 0.0007 to 0.0055).",
+      "label": "actual local execution",
+      "evidence": [
+        "results/eval/evaluation.json#/cache_entries",
+        "results/eval/evaluation.json#/results/20/objects",
+        "results/eval/evaluation.json#/results/20/delta"
+      ],
+      "display_values": [
+        "2,500",
+        "931",
+        "6",
+        "20",
+        "0.0224",
+        "0.0253",
+        "0.0029",
+        "95",
+        "0.0007",
+        "0.0055"
+      ]
+    },
+    {
+      "id": "C13",
+      "text": "If useful, I would value your view on one question: would 64-way sets or longer fetch latencies be the better next test of this rule?",
+      "label": "paper configuration, not run here",
+      "evidence": [
+        "BASELINE_FIDELITY.md"
+      ],
+      "display_values": [
+        "64"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,295 @@
+{
+ "validator": "validate/validate_eval.py",
+ "inputs": {
+  "results/eval/evaluation.json": "d1d6fdd3c5f3c7c93ae18a7f06a0f8a1c90598ccec576542c4d96e92985e737c",
+  "results/eval/progress.jsonl": "ab1a2ba8aef7a511b625d63b82d6f4ccac78c2abcae8d6d96a5a59864d10d835",
+  "results/receipts/eval-run-1.json.gz": "5f341704e47405d8d4d8a747041ac2c435b47bffd6811d6b4cdba678addf54fa",
+  "results/freeze.json": "2993bbee7690cab8eb8d303ed7204121436e7054d3d54ff44f22f5fffd682bb0"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "trace sha256 matches PROTOCOL.md",
+   "ok": true,
+   "detail": "1e4c512925a1eec51fba18d0bca09e96a6cbcdf8d069a39475233983171cd400"
+  },
+  {
+   "name": "trace has 5,000 requests, one per timestep",
+   "ok": true
+  },
+  {
+   "name": "receipt exit 0 and stdout equals evaluation.json",
+   "ok": true
+  },
+  {
+   "name": "sealed file hashes unchanged (9 files)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "progress log has one done line per Z",
+   "ok": true
+  },
+  {
+   "name": "slice is lines 2,501 to 5,000",
+   "ok": true,
+   "detail": "[2500, 5000]"
+  },
+  {
+   "name": "primary Z is 20",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "result keys are exactly Z 20, 5, 100 in that order",
+   "ok": true,
+   "detail": "['20', '5', '100']"
+  },
+  {
+   "name": "Z=20 z field matches key",
+   "ok": true,
+   "detail": "20"
+  },
+  {
+   "name": "Z=20 objects equals distinct objects in slice (931)",
+   "ok": true,
+   "detail": "931"
+  },
+  {
+   "name": "Z=20 totals are integers",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Z=20 ri_batch recomputed",
+   "ok": true,
+   "detail": "0.02242960492698276 vs 0.02242960492698276"
+  },
+  {
+   "name": "Z=20 ri_sequential recomputed",
+   "ok": true,
+   "detail": "0.025340830316567864 vs 0.025340830316567864"
+  },
+  {
+   "name": "Z=20 delta recomputed",
+   "ok": true,
+   "detail": "0.0029112253895851037 vs 0.0029112253895851037"
+  },
+  {
+   "name": "Z=20 added queueing latency recomputed",
+   "ok": true,
+   "detail": "1766, 1613 vs {'lru': 1766, 'lru_mad': 1613}"
+  },
+  {
+   "name": "Z=20 sequential never faster than batch",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Z=20 mechanism flag matches",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Z=20 CI contains point estimate",
+   "ok": true,
+   "detail": "0.0007456293368602873, 0.0029112253895851037, 0.005452946504905576"
+  },
+  {
+   "name": "Z=20 discordant count within objects",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Z=20 verdict matches protocol rule (supports)",
+   "ok": true,
+   "detail": "supports hypothesis (sequential gain larger)"
+  },
+  {
+   "name": "Z=5 z field matches key",
+   "ok": true,
+   "detail": "5"
+  },
+  {
+   "name": "Z=5 objects equals distinct objects in slice (931)",
+   "ok": true,
+   "detail": "931"
+  },
+  {
+   "name": "Z=5 totals are integers",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Z=5 ri_batch recomputed",
+   "ok": true,
+   "detail": "0.017966223499820355 vs 0.017966223499820355"
+  },
+  {
+   "name": "Z=5 ri_sequential recomputed",
+   "ok": true,
+   "detail": "0.019724090753619916 vs 0.019724090753619916"
+  },
+  {
+   "name": "Z=5 delta recomputed",
+   "ok": true,
+   "detail": "0.001757867253799561 vs 0.001757867253799561"
+  },
+  {
+   "name": "Z=5 added queueing latency recomputed",
+   "ok": true,
+   "detail": "422, 399 vs {'lru': 422, 'lru_mad': 399}"
+  },
+  {
+   "name": "Z=5 sequential never faster than batch",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Z=5 mechanism flag matches",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Z=5 CI contains point estimate",
+   "ok": true,
+   "detail": "-0.0005502439211900745, 0.001757867253799561, 0.003999016811070177"
+  },
+  {
+   "name": "Z=5 discordant count within objects",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Z=5 verdict matches protocol rule (tie)",
+   "ok": true,
+   "detail": "tie (CI inside equivalence margin)"
+  },
+  {
+   "name": "Z=100 z field matches key",
+   "ok": true,
+   "detail": "100"
+  },
+  {
+   "name": "Z=100 objects equals distinct objects in slice (931)",
+   "ok": true,
+   "detail": "931"
+  },
+  {
+   "name": "Z=100 totals are integers",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Z=100 ri_batch recomputed",
+   "ok": true,
+   "detail": "0.014337720526463205 vs 0.014337720526463205"
+  },
+  {
+   "name": "Z=100 ri_sequential recomputed",
+   "ok": true,
+   "detail": "0.01485534149974721 vs 0.01485534149974721"
+  },
+  {
+   "name": "Z=100 delta recomputed",
+   "ok": true,
+   "detail": "0.0005176209732840054 vs 0.0005176209732840054"
+  },
+  {
+   "name": "Z=100 added queueing latency recomputed",
+   "ok": true,
+   "detail": "5257, 5068 vs {'lru': 5257, 'lru_mad': 5068}"
+  },
+  {
+   "name": "Z=100 sequential never faster than batch",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Z=100 mechanism flag matches",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Z=100 CI contains point estimate",
+   "ok": true,
+   "detail": "-0.00017908463060700708, 0.0005176209732840054, 0.001879647770059778"
+  },
+  {
+   "name": "Z=100 discordant count within objects",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Z=100 verdict matches protocol rule (inconclusive)",
+   "ok": true,
+   "detail": "inconclusive (discordant objects below floor)"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder Z blocks",
+   "rejected": true
+  },
+  {
+   "name": "swap batch and sequential RI at Z=20",
+   "rejected": true
+  },
+  {
+   "name": "change primary delta by 0.001",
+   "rejected": true
+  },
+  {
+   "name": "change object count at Z=20",
+   "rejected": true
+  },
+  {
+   "name": "drop Z=100 from results",
+   "rejected": true
+  },
+  {
+   "name": "flip Z=100 verdict to supports",
+   "rejected": true
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 0.0029112253895851037,
+  "per_z": {
+   "20": {
+    "ri_batch": 0.02242960492698276,
+    "ri_sequential": 0.025340830316567864,
+    "delta": 0.0029112253895851037,
+    "added_queueing_latency": {
+     "lru": 1766,
+     "lru_mad": 1613
+    },
+    "verdict": "supports"
+   },
+   "5": {
+    "ri_batch": 0.017966223499820355,
+    "ri_sequential": 0.019724090753619916,
+    "delta": 0.001757867253799561,
+    "added_queueing_latency": {
+     "lru": 422,
+     "lru_mad": 399
+    },
+    "verdict": "tie"
+   },
+   "100": {
+    "ri_batch": 0.014337720526463205,
+    "ri_sequential": 0.01485534149974721,
+    "delta": 0.0005176209732840054,
+    "added_queueing_latency": {
+     "lru": 5257,
+     "lru_mad": 5068
+    },
+    "verdict": "inconclusive"
+   }
+  }
+ },
+ "not_recomputed": [
+  "delta_ci95 and delta_bootstrap_se (per-object totals not in raw outputs)",
+  "discordant_objects_batch (needs per-object totals)",
+  "cache_entries"
+ ]
+}

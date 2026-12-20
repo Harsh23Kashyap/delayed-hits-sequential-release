@@ -22,7 +22,8 @@
     <div id="app">
       <section class="first" aria-labelledby="question">
         <div class="first-text">
-          <h1 id="question">When a cache miss takes Z timesteps to fetch, how much do the requests that wait on it matter for eviction?</h1>
+          <h1 id="question">Delayed hits and cache eviction</h1>
+<details class="study-question"><summary>Read the full question</summary><p>When a cache miss takes Z timesteps to fetch, how much do the requests that wait on it matter for eviction?</p></details>
           <p class="lede"><span class="tag">The paper</span> Requests that arrive while their object is still being fetched also wait. The paper calls them delayed hits and shows that LRU-MAD, which ranks objects by the miss latency they cause, cuts latency against plain LRU by 10% to 35% on its own traces. It serves every queued request together when the fetch completes.</p>
           <p class="lede"><span class="tag">Our finding</span> On the held-out half of the authors' example trace (2,500 requests to 931 objects) at Z = 20, serving queued requests one per timestep instead raised LRU-MAD's relative improvement over LRU by <strong class="fig">0.0029</strong> (95% CI 0.0007 to 0.0055). The effect is small: about one sixteenth of the planned minimum detectable effect of 0.046.</p>
           <p class="control"><span class="tag">Control</span> Same slice, same Z: LRU-MAD improved on LRU by <span class="fig">0.0224</span> under batch release and by <span class="fig">0.0253</span> under sequential release.</p>
